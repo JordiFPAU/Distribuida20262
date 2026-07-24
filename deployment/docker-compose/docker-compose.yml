@@ -1,5 +1,14 @@
 name: books-app
 services:
+  jaeger:
+    image: jaegertracing/all-in-one:1.76.0
+    container_name: jaeger
+    ports:
+      - 16686:16686
+      - 4317:4317
+      - 4318:4318
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
   db-server:
     image: postgres:17.10-alpine3.24
     environment:
@@ -33,7 +42,7 @@ services:
       --providers.consulCatalog.endpoint.address=consul:8500
       --providers.consulCatalog.exposedByDefault=false
       --providers.consulCatalog.refreshInterval=5s
-      #ports:
+    ports:
       - 8888:8080
       - 8080:80
   app-authors:

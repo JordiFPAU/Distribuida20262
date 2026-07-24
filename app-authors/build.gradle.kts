@@ -49,8 +49,10 @@ dependencies {
 
     //Telemetria
     implementation("io.quarkus:quarkus-micrometer-registry-prometheus")
-
+        //HEALTH DE MICROPROFILE
     implementation("io.quarkus:quarkus-smallrye-health")
+        //TRACING
+    implementation("io.quarkus:quarkus-opentelemetry")
 
 }
 
